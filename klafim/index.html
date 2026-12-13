@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>החור שבלב - קלפי שיח לזוגות אחרי אובדן היריון</title>
+<meta name="description" content="60 קלפים לשיחה בין שניכם אחרי הפלה או לידה שקטה. להדפסה בבית או למשחק בטלפון. מתנה מדניאלה ישורון, דולה.">
+<meta property="og:title" content="החור שבלב - קלפי שיח לזוגות אחרי אובדן היריון">
+<meta property="og:description" content="60 קלפים לשיחה בין שניכם אחרי הפלה או לידה שקטה. מתנה ממני.">
+<meta property="og:image" content="assets/about.jpg">
+<link rel="icon" href="assets/logo.png">
+<style>
+@font-face { font-family: 'Heebo'; src: url('assets/Heebo.ttf'); font-weight: 100 900; font-display: swap; }
+:root {
+  --deep: #586e72; --teal: #4f6e6b; --mist: #d9dfdf; --stone: #cacbc3; --btn: #a85d4a; --btn-hover: #8f4e3d;
+  --ink: #3d423f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Heebo', Arial, sans-serif; color: var(--ink); background: #fff; line-height: 1.65; font-size: 18px; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+.btn { display: inline-block; background: var(--btn); color: #fff; text-decoration: none; font-weight: 600; font-size: 19px; padding: 15px 32px; border-radius: 14px; transition: background .2s; }
+.btn:hover { background: var(--btn-hover); }
+h2 { font-size: clamp(26px, 5vw, 36px); line-height: 1.25; color: var(--teal); margin-bottom: 18px; font-weight: 700; }
+
+/* hero */
+.hero { background: var(--deep); color: var(--mist); padding: 56px 0 64px; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+.hero small { font-size: 16px; letter-spacing: .3px; }
+.hero h1 { color: #fff; font-size: clamp(42px, 8vw, 66px); line-height: 1.1; margin: 10px 0 16px; font-weight: 800; }
+.hero p { font-size: 20px; margin-bottom: 28px; max-width: 30ch; }
+.fan { position: relative; height: 330px; }
+.fan .c { position: absolute; top: 20px; left: 50%; width: 190px; aspect-ratio: 63/88; background: #fff; color: var(--ink); border-radius: 16px; box-shadow: 0 14px 34px rgba(0,0,0,.22); padding: 46px 18px 18px; text-align: center; font-size: 17px; line-height: 1.45; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.fan .c::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 12px; background: var(--c); }
+.fan .c b { position: absolute; top: 22px; left: 0; right: 0; font-size: 13px; font-weight: 600; color: var(--c); }
+.fan .c1 { transform: translateX(-112%) rotate(-9deg); top: 40px; }
+.fan .c2 { transform: translateX(-50%); z-index: 2; }
+.fan .c3 { transform: translateX(12%) rotate(9deg); top: 40px; }
+
+/* why */
+.why { background: var(--mist); padding: 60px 0; }
+.why .wrap { max-width: 720px; }
+.why p { margin-bottom: 12px; font-size: 19px; }
+
+/* topics */
+.topics { padding: 64px 0; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 10px; }
+.t { background: #fff; border: 1px solid #e2e4e2; border-radius: 16px; padding: 22px 20px 20px; position: relative; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.04); }
+.t::before { content: ''; position: absolute; top: 0; right: 0; left: 0; height: 8px; background: var(--c); }
+.t h3 { font-size: 18px; color: var(--ink2, var(--c)); margin: 4px 0 8px; font-weight: 700; }
+.t p { font-size: 17px; line-height: 1.5; }
+.special { margin-top: 24px; background: var(--mist); border-radius: 16px; padding: 20px 22px; font-size: 18px; }
+
+/* how */
+.how { background: var(--stone); padding: 60px 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.box { background: #fff; border-radius: 16px; padding: 24px; }
+.box h3 { color: var(--teal); font-size: 21px; margin-bottom: 6px; }
+
+/* about */
+.about { padding: 64px 0; }
+.about .wrap { display: grid; grid-template-columns: 300px 1fr; gap: 40px; align-items: center; max-width: 860px; }
+.about img { border-radius: 18px; aspect-ratio: 4/5; object-fit: cover; object-position: 30% 60%; width: 100%; }
+.about p { margin-bottom: 12px; font-size: 19px; }
+
+/* form */
+.signup { background: var(--deep); padding: 64px 0 70px; }
+.signup h2 { color: #fff; text-align: center; }
+.signup .sub { color: var(--mist); text-align: center; margin-bottom: 24px; font-size: 19px; }
+.form-card { background: var(--mist); border-radius: 20px; padding: 26px 18px 18px; max-width: 470px; margin: 0 auto; }
+.form-card .note { text-align: center; font-size: 15px; margin-top: 6px; color: var(--ink); }
+
+footer { background: var(--mist); padding: 26px 0 30px; text-align: center; font-size: 15px; }
+footer img { width: 120px; margin: 0 auto 8px; }
+footer a { color: var(--teal); }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .hero { padding: 40px 0 30px; text-align: center; }
+  .hero .wrap { grid-template-columns: 1fr; gap: 10px; }
+  .hero p { margin-inline: auto; }
+  .fan { height: 270px; order: 2; }
+  .fan .c { width: 132px; font-size: 13.5px; padding: 38px 10px 10px; }
+  .fan .c1 { transform: translateX(-105%) rotate(-7deg); }
+  .fan .c3 { transform: translateX(5%) rotate(7deg); }
+  .fan .c b { font-size: 11px; top: 18px; }
+  .grid, .two { grid-template-columns: 1fr; }
+  .about .wrap { grid-template-columns: 1fr; gap: 24px; }
+  .about img { max-width: 320px; margin: 0 auto; }
+  .why, .topics, .how, .about, .signup { padding: 46px 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <small>קלפי שיח לזוגות אחרי אובדן היריון · מתנה ממני</small>
+      <h1>החור שבלב</h1>
+      <p>60 קלפים לשיחה בין שניכם, אחרי הפלה או לידה שקטה.</p>
+      <a class="btn" href="#signup">שלחי לי את הקלפים</a>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div class="c c1" style="--c:#b48e81"><b>אנחנו עכשיו</b>מתי צחקנו יחד בפעם האחרונה?</div>
+      <div class="c c2" style="--c:#4f6e6b"><b>כל אחד בדרכו</b>מתי הרגשת שאנחנו במקומות שונים לגמרי?</div>
+      <div class="c c3" style="--c:#586e72"><b>היום שהכול קרה</b>יש רגע מאותם ימים שאף פעם לא סיפרת לי עליו?</div>
+    </div>
+  </div>
+</header>
+
+<section class="why">
+  <div class="wrap">
+    <h2>כל אחד מתאבל בקצב שלו</h2>
+    <p>אחרי אובדן, אחד רוצה לדבר והשני שותק.</p>
+    <p>אחד בוכה כל ערב, והשני חוזר לעבודה אחרי יומיים.</p>
+    <p>ובאמצע נשארים הרבה דברים שלא אומרים, כדי לא להכביד.</p>
+    <p>הקלפים פותחים את השיחה. מה שקורה אחר כך כבר שלכם.</p>
+    <p>הם מתאימים גם אחרי הפלה וגם אחרי לידה שקטה, מהימים הראשונים ועד שחושבים על היריון נוסף.</p>
+  </div>
+</section>
+
+<section class="topics">
+  <div class="wrap">
+    <h2>שישה נושאים, קלף מכל אחד</h2>
+    <div class="grid">
+      <div class="t" style="--c:#586e72"><h3>היום שהכול קרה</h3><p>איפה היית כשהבנת שמשהו לא בסדר? מה עבר לך בראש?</p></div>
+      <div class="t" style="--c:#4f6e6b"><h3>כל אחד בדרכו</h3><p>יש משהו שלא סיפרת לי כדי לא להכביד עליי?</p></div>
+      <div class="t" style="--c:#b48e81"><h3>אנחנו עכשיו</h3><p>מה עשינו פעם רק בשביל הכיף, ואפשר לחזור לזה עכשיו?</p></div>
+      <div class="t" style="--c:#707264"><h3>האנשים סביב</h3><p>מה המשפט הכי מעצבן ששמעת מאז? ומה היית רוצה לענות?</p></div>
+      <div class="t" style="--c:#879186"><h3>זיכרון</h3><p>חשבת על שם? יש לך רצון לתת שם, או שזה לא מרגיש לך נכון?</p></div>
+      <div class="t" style="--c:#9bad9f;--ink2:#3d423f"><h3>מה הלאה</h3><p>מה עושים אם אחד מאיתנו מוכן והשני עוד לא?</p></div>
+    </div>
+    <div class="special">יש גם קלפים שמיועדים רק לה או רק לו, קלפי "הכול לגיטימי" וקלפי נשימה, כשצריך לעצור באמצע.</div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2>איך משחקים</h2>
+    <div class="two">
+      <div class="box"><h3>מדפיסים בבית</h3><p>קובץ מסודר להדפסה, בכתב גדול ועם מסגרת לכל קלף. מדפיסים, גוזרים, ושמים בקופסה.</p></div>
+      <div class="box"><h3>או ישר מהטלפון</h3><p>שולפים קלף, הופכים ומדברים. אפשר לבחור נושא, או לערבב הכול.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <img src="assets/about.jpg" alt="דניאלה ישורון בהיריון, יושבת על הרצפה בסלון ליד הכלבה שלה" loading="lazy">
+    <div>
+      <h2>היי, אני דניאלה</h2>
+      <p>דולה ומדריכת הכנה ללידה.</p>
+      <p>עברתי לידה שקטה בשבוע 30, ומאז ילדתי פעמיים ילדי קשת.</p>
+      <p>אני זוכרת כמה קשה היה לדבר על זה, גם בינינו.</p>
+      <p>כתבתי את הקלפים בשביל זוגות שנמצאים שם עכשיו.</p>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="wrap">
+    <h2>לאן לשלוח לך את הקלפים?</h2>
+    <p class="sub">הקובץ להדפסה והקישור למשחק בטלפון מגיעים למייל.</p>
+    <div class="form-card">
+      <script type="text/javascript" src="https://form2.ravpage.co.il/5c092f614c881b289a52584b697d0ed46B1ECDA2" charset="UTF-8"></script>
+      <p class="note">לפעמים המייל מגיע לקידומי מכירות או לספאם. שווה להציץ.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/logo.png" alt="דניאלה ישורון - דולה">
+  <div>דניאלה ישורון · דולה להיריון אחרי אובדן</div>
+  <div>וואטסאפ: <a href="https://wa.me/972524077300">052-4077300</a></div>
+</footer>
+
+<script>
+/* המיכל שמסביב לטופס מקבל את צבע הרקע של הטופס עצמו */
+(function(){
+  var card = document.querySelector('.form-card'), n = 0;
+  var t = setInterval(function(){
+    var bg = card.querySelector('.backgroundSpace');
+    if (bg) {
+      var c = getComputedStyle(bg).backgroundColor;
+      if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') card.style.background = c;
+      clearInterval(t);
+    } else if (++n > 100) clearInterval(t);
+  }, 100);
+})();
+</script>
+<!-- negishut:start -->
+<script>window.OpenNagishConfig={lang:'he',position:'bottom-left',statementUrl:'negishut.html',bottomOffset:0,mobileBottomOffset:0};</script>
+<script src="https://cdn.jsdelivr.net/npm/open-nagish@1.1.5/dist/open-nagish.min.js" integrity="sha384-aRiyErvgcQ2R9r3s4RGMLTmX56UjBkQBMcpG1ET5tXyiPf8DuyjxXc8SUcW9w14N" crossorigin="anonymous" defer></script>
+<script>(function(){var n=0,t=setInterval(function(){var h=document.getElementById('opennagish-widget');if(h&&h.shadowRoot){clearInterval(t);var s=document.createElement('style');s.textContent='.anid-trigger,.anid-panel-header{background:#586e72!important}';h.shadowRoot.appendChild(s);}else if(++n>150)clearInterval(t);},100);})();</script>
+<!-- negishut:end -->
+</body>
+</html>
