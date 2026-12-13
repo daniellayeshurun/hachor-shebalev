@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9dfdf">
+<title>החור שבלב · קלפי שיח לזוגות אחרי אובדן היריון</title>
+<meta name="claude:search" content="משחק קלפי שיח בטלפון לזוגות אחרי אובדן היריון, הפלה או לידה שקטה. מערבבים את החפיסה או בוחרים נושא, מקישים כדי להפוך קלף עם שאלה, ויש כפתורי דילוג ונשימה. עיצוב רגוע בכחול-אפור וערפל, דומה לחפיסת קלפי שאלות לזוגות.">
+<meta name="description" content="קלפי שיח לזוגות אחרי הפלה או לידה שקטה, מאת דניאלה ישורון">
+<link rel="icon" href="logo.png">
+<style>
+@font-face { font-family: 'Heebo'; src: url('Heebo.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+:root {
+  --bg: #d9dfdf; --card: #ffffff; --text: #3d423f; --muted: #6f7571;
+  --sage: #586e72; --teal: #4f6e6b; --neutral: #9bad9f;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--text); font-family: 'Heebo', system-ui, sans-serif; overflow-x: hidden; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+.app { max-width: 440px; margin: 0 auto; min-height: 100dvh; padding-block: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; }
+.screen { display: none; flex: 1; flex-direction: column; }
+.screen.on { display: flex; }
+
+/* מסך פתיחה */
+.logo { width: 92px; display: block; margin: 18px auto 10px; }
+h1 { text-align: center; font-size: 27px; font-weight: 700; color: var(--teal); line-height: 1.2; }
+.sub { text-align: center; color: var(--muted); font-size: 15px; margin-top: 4px; }
+.how { background: var(--card); border-radius: 18px; margin-top: 20px; overflow: hidden; }
+.how summary { list-style: none; padding: 14px 18px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.how summary::-webkit-details-marker { display: none; }
+.how summary::after { content: '+'; font-size: 22px; font-weight: 300; color: var(--sage); }
+.how[open] summary::after { content: '−'; }
+.how .lines { padding: 0 18px 16px; font-size: 15px; line-height: 1.6; }
+.btn { display: block; width: 100%; padding: 15px 18px; border-radius: 14px; font-size: 17px; font-weight: 500; text-align: center; }
+.btn.primary { background: var(--sage); color: #fff; }
+.btn.ghost { background: transparent; border: 1.5px solid var(--sage); color: var(--sage); }
+.resume { margin-top: 18px; }
+.mix { margin-top: 12px; }
+.label { margin: 22px 4px 10px; font-size: 14px; color: var(--muted); }
+.topics { display: grid; gap: 10px; }
+.topic-btn { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 14px; padding: 14px 16px; text-align: right; }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; }
+.topic-btn .name { flex: 1; font-weight: 500; font-size: 16px; }
+.topic-btn .count { color: var(--muted); font-size: 13px; }
+.sign { text-align: center; color: var(--muted); font-size: 13px; margin: 26px 0 6px; }
+
+/* מסך משחק */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.icon-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.55); }
+.icon-btn svg { width: 22px; height: 22px; stroke: var(--text); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.progress { flex: 1; text-align: center; font-size: 14px; color: var(--muted); }
+.track { height: 4px; background: rgba(255,255,255,.6); border-radius: 4px; margin: 8px 0 0; overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--sage); width: 0; transition: width .3s; }
+.stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 18px 0; perspective: 1400px; }
+.card3d { position: relative; width: 100%; max-width: 340px; aspect-ratio: 63 / 88; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.3,.7,.3,1); touch-action: pan-y; }
+.card3d.flipped { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; border-radius: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 10px 30px rgba(61,66,63,.14); overflow: hidden; }
+.back { background: var(--c); color: var(--on); display: flex; align-items: center; justify-content: center; }
+.back .frame { position: absolute; inset: 16px; border: 1.5px solid currentColor; border-radius: 14px; opacity: .9; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; }
+.back .deck { font-size: 26px; font-weight: 700; line-height: 1.25; }
+.back .rule { width: 36px; height: 2px; background: currentColor; margin: 16px auto; }
+.back .tname { font-size: 16px; }
+.back .tap { position: absolute; bottom: 30px; font-size: 13px; opacity: .85; }
+.front { background: var(--card); transform: rotateY(180deg); display: flex; flex-direction: column; padding: 34px 24px 22px; }
+.front .strip { position: absolute; top: 0; left: 0; right: 0; height: 12px; background: var(--c); }
+.front .tname { text-align: center; font-size: 13px; font-weight: 500; color: var(--ink); }
+.front .body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+.front .task { background: var(--ink); color: #fff; font-size: 13px; font-weight: 500; border-radius: 20px; padding: 3px 14px; }
+.who { color: var(--teal); border: 1.5px solid var(--teal); font-size: 13px; font-weight: 500; border-radius: 20px; padding: 1px 14px; }
+.sheet .who { display: inline-block; margin-bottom: 12px; }
+.front .text { font-size: var(--fs); line-height: 1.5; }
+.front .deck { text-align: center; font-size: 11px; color: #9aa09c; }
+.card3d.enter { animation: enter .38s ease-out; }
+@keyframes enter { from { opacity: 0; transform: translateX(-40px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+.actions { display: grid; gap: 10px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn.soft { background: rgba(255,255,255,.7); color: var(--text); font-size: 15px; padding: 13px 10px; }
+.hint { text-align: center; font-size: 13px; color: var(--muted); min-height: 20px; }
+
+/* חלונות: דילוג, נשימה, סיום */
+.overlay { position: fixed; inset: 0; background: rgba(61,66,63,.45); display: none; align-items: flex-end; justify-content: center; z-index: 10; padding: 16px; }
+.overlay.on { display: flex; animation: fade .25s; }
+@keyframes fade { from { opacity: 0; } }
+.sheet { background: var(--card); width: 100%; max-width: 440px; border-radius: 24px; padding: 28px 22px 22px; text-align: center; animation: up .3s ease-out; }
+@keyframes up { from { transform: translateY(30px); } }
+.sheet h2 { font-size: 26px; color: var(--teal); font-weight: 700; }
+.sheet .rule { width: 40px; height: 2px; background: var(--neutral); margin: 12px auto 14px; }
+.sheet p { font-size: 17px; line-height: 1.55; margin-bottom: 18px; }
+.sheet .actions { margin-top: 6px; }
+.end { text-align: center; justify-content: center; gap: 12px; }
+.end h2 { font-size: 26px; color: var(--teal); }
+.end p { font-size: 16px; line-height: 1.6; margin-bottom: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card3d { transition: none; } .card3d.enter, .overlay.on, .sheet { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- מסך פתיחה -->
+  <section class="screen on" id="home">
+    <img class="logo" src="logo.png" alt="דניאלה · דולה">
+    <h1>החור שבלב</h1>
+    <div class="sub">קלפי שיח לזוגות אחרי אובדן היריון</div>
+    <details class="how">
+      <summary>איך משחקים</summary>
+      <div class="lines" id="howLines"></div>
+    </details>
+    <button class="btn primary resume" id="resumeBtn" hidden></button>
+    <button class="btn mix" id="mixBtn">ערבבו את כל הקלפים</button>
+    <div class="label">או בחרו נושא:</div>
+    <div class="topics" id="topicList"></div>
+    <div class="sign">דניאלה ישורון · דולה</div>
+  </section>
+
+  <!-- מסך משחק -->
+  <section class="screen" id="play">
+    <div class="bar">
+      <button class="icon-btn" id="homeBtn" aria-label="חזרה לתפריט"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="progress" id="progress"></div>
+      <span style="width:44px"></span>
+    </div>
+    <div class="track"><i id="track"></i></div>
+    <div class="stage">
+      <div class="card3d" id="card">
+        <div class="face back">
+          <div class="frame">
+            <div class="deck">החור שבלב</div>
+            <div class="rule"></div>
+            <div class="tname" id="backTopic"></div>
+          </div>
+          <div class="tap">הקישו כדי להפוך</div>
+        </div>
+        <div class="face front">
+          <div class="strip"></div>
+          <div class="tname" id="frontTopic"></div>
+          <div class="body">
+            <div class="task" id="taskTag" hidden>קלף משימה</div>
+            <div class="who" id="whoTag" hidden></div>
+            <div class="text" id="cardText"></div>
+          </div>
+          <div class="deck">החור שבלב</div>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="nextBtn">הקלף הבא</button>
+      <div class="row">
+        <button class="btn soft" id="skipBtn">הכול לגיטימי · דילוג</button>
+        <button class="btn soft" id="breathBtn">נשימה</button>
+      </div>
+      <div class="hint" id="hint"></div>
+    </div>
+  </section>
+
+  <!-- מסך סיום -->
+  <section class="screen end" id="end">
+    <h2 id="endTitle">סיימתם את החפיסה</h2>
+    <p>תודה שפתחתם את השיחה הזאת.<br>אפשר לחזור לקלפים מתי שתרצו.</p>
+    <button class="btn primary" id="againBtn">לערבב מחדש</button>
+    <button class="btn ghost" id="endHomeBtn">לבחור נושא אחר</button>
+  </section>
+</div>
+
+<!-- דילוג -->
+<div class="overlay" id="skipSheet">
+  <div class="sheet">
+    <h2>הכול לגיטימי</h2>
+    <div class="rule"></div>
+    <div class="who" id="skipWho" hidden></div>
+    <p id="skipText"></p>
+    <button class="btn primary" id="skipGo">לקלף הבא</button>
+  </div>
+</div>
+
+<!-- נשימה -->
+<div class="overlay" id="breathSheet">
+  <div class="sheet">
+    <h2>נשימה</h2>
+    <div class="rule"></div>
+    <div class="who" id="breathWho" hidden></div>
+    <p id="breathText"></p>
+    <div class="actions">
+      <div class="row">
+        <button class="btn soft" id="backToGame">חוזרים לשחק</button>
+        <button class="btn soft" id="stopToday">עוצרים להיום</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {"deck":"החור שבלב","sub":"קלפי שיח לזוגות אחרי אובדן היריון","opening":["מושכים קלף. מי שרוצה עונה, וכמובן שניכם יכולים לענות.","על חלק מהקלפים כתוב \"לה\" או \"לו\". אותם מקריאים למי שהם מיועדים.","מותר לדלג על קלפים, מותר לעצור באמצע.","אין תשובה נכונה ואתם לא חייבים להסכים."],"topics":[{"name":"היום שהכול קרה","color":"#586e72","ink":null,"cards":[{"text":"מה הדבר הראשון שעולה לך כשהזיכרון של היום שהכול קרה חוזר?","task":false,"who":null},{"text":"איפה היית כשהבנת שמשהו לא בסדר? מה עבר לך בראש?","task":false,"who":null},{"text":"יש רגע מאותם ימים שאף פעם לא סיפרת לי עליו?","task":false,"who":null},{"text":"איזה רגע חוזר לך לראש הכי הרבה?","task":false,"who":null},{"text":"מה עשיתי אז שעזר לך? ומה היית רוצה שאעשה אחרת?","task":false,"who":null},{"text":"מישהו אמר או עשה משהו שנשאר איתך עד היום? לטובה או לרעה.","task":false,"who":null},{"text":"יש משהו מאז שקשה לך לסלוח עליו? למישהו אחר או לעצמך.","task":false,"who":null},{"text":"כל אחד כותב משפט אחד על אותו יום. מחליפים פתקים וקוראים בשקט.","task":true,"who":null}]},{"name":"כל אחד בדרכו","color":"#4f6e6b","ink":null,"cards":[{"text":"מה מבלבל אותך לפעמים בדרך שלי להתמודד?","task":false,"who":null},{"text":"מתי הרגשת שאנחנו במקומות שונים לגמרי?","task":false,"who":null},{"text":"יש משהו שלא סיפרת לי כדי לא להכביד עליי?","task":false,"who":null},{"text":"מה הכי עוזר לך ביום קשה? ומה ממש לא?","task":false,"who":null},{"text":"מתי בכית בפעם האחרונה? ואם לא בכית, איך התסכול מתפרק?","task":false,"who":null},{"text":"יש משהו שאני עושה שנראה לך כאילו כבר המשכתי הלאה?","task":false,"who":null},{"text":"הדבר שהכי קשה לי להגיד לך על האובדן הוא...","task":false,"who":null},{"text":"מה היית רוצה שאבין על מה שעבר עלייך, ולא קל לך להסביר?","task":false,"who":"לה"},{"text":"מה היית רוצה שאבין על מה שעבר עליך, ולא קל לך להסביר?","task":false,"who":"לו"},{"text":"כולם שאלו מה שלומי. מישהו שאל מה שלומך?","task":false,"who":"לו"},{"text":"הרגשת שאתה צריך להיות החזק? מה זה עשה לך?","task":false,"who":"לו"}]},{"name":"אנחנו עכשיו","color":"#b48e81","ink":null,"cards":[{"text":"מה השתנה בינינו מאז? התקרבנו או התרחקנו?","task":false,"who":null},{"text":"מתי צחקנו יחד בפעם האחרונה? איך זה הרגיש?","task":false,"who":null},{"text":"מה חסר לך ממני עכשיו?","task":false,"who":null},{"text":"מה גורם לך להרגיש קרובה אליי בימים האלה?","task":false,"who":"לה"},{"text":"מה גורם לך להרגיש קרוב אליי בימים האלה?","task":false,"who":"לו"},{"text":"על מה חסר לך שנדבר, חוץ מהאובדן?","task":false,"who":null},{"text":"קרבה ויחסי מין. מה מתאים לך עכשיו ומה עוד לא?","task":false,"who":null},{"text":"מה עשינו פעם רק בשביל הכיף, ואפשר לחזור לזה עכשיו?","task":false,"who":null},{"text":"במה עזרת לי בתקופה הזאת, גם אם לא ידעת?","task":false,"who":null},{"text":"עיסוי של חמש דקות - ידיים, כתפיים או רגליים. כל אחד בתורו.","task":true,"who":null},{"text":"קובעים עכשיו ערב רק לשנינו השבוע. אחד בוחר מה עושים, השני בוחר מה אוכלים.","task":true,"who":null}]},{"name":"האנשים סביב","color":"#707264","ink":null,"cards":[{"text":"מה המשפט הכי מעצבן ששמעת מאז? ומה היית רוצה לענות?","task":false,"who":null},{"text":"מי מהסביבה הפתיע אותך לטובה?","task":false,"who":null},{"text":"למי היית רוצה לספר, ולמי לא? וכמה מספרים?","task":false,"who":null},{"text":"איך מרגיש לך ללכת לימי הולדת, בריתות ואירועים עכשיו? מתי מותר לוותר?","task":false,"who":null},{"text":"מה היית רוצה שהמשפחה תדע, ולא נעים לך להגיד?","task":false,"who":null},{"text":"מה לגבי העבודה? מה מספרים ומה נשאר אצלנו?","task":false,"who":null}]},{"name":"זיכרון","color":"#879186","ink":null,"cards":[{"text":"יש משהו שהיית רוצה שנעשה כדי לזכור?","task":false,"who":null},{"text":"מתי את הכי מתגעגעת?","task":false,"who":"לה"},{"text":"מתי אתה הכי מתגעגע?","task":false,"who":"לו"},{"text":"יש משהו קטן שמזכיר לך את מה שאיבדנו? שיר, מקום, ריח?","task":false,"who":null},{"text":"אנחנו נציין משהו מהתאריכים?","task":false,"who":null},{"text":"חשבת על שם? יש לך רצון לתת שם, או שזה לא מרגיש לך נכון?","task":false,"who":null},{"text":"איך היית רוצה שנדבר על זה עוד שנה? ועוד עשר שנים?","task":false,"who":null},{"text":"כל אחד כותב מכתב קצר למה שאיבדנו. אפשר לקרוא בקול, ואפשר לשמור לעצמך.","task":true,"who":null}]},{"name":"מה הלאה","color":"#9bad9f","ink":"#3d423f","cards":[{"text":"מה עולה לך כשחושבים על היריון נוסף?","task":false,"who":null},{"text":"מה הפחד הכי גדול שלך לגבי הפעם הבאה?","task":false,"who":null},{"text":"מה צריך לקרות כדי שתרגישי מוכנה לנסות שוב?","task":false,"who":"לה"},{"text":"מה צריך לקרות כדי שתרגיש מוכן לנסות שוב?","task":false,"who":"לו"},{"text":"מה עושים אם אחד מאיתנו מוכן והשני עוד לא?","task":false,"who":null},{"text":"מה תרצי שיהיה אחרת בפעם הבאה? רופא, ליווי, למי מספרים ומתי.","task":false,"who":"לה"},{"text":"מה תרצה שיהיה אחרת בפעם הבאה? רופא, ליווי, למי מספרים ומתי.","task":false,"who":"לו"},{"text":"יש משהו שהיית רוצה לברר מבחינה רפואית ועוד לא עשינו?","task":false,"who":null},{"text":"מה נותן לך תקווה, אפילו קצת?","task":false,"who":null}]}],"skip":[{"text":"מותר להתגעגע למישהו שכמעט לא הספקת להכיר.","who":null},{"text":"מותר להרגיש שזה לא היה \"רק\" הפלה, ולא \"רק\" שבוע מסוים.","who":null},{"text":"מותר לקנא בחברים בהיריון. גם לשמוח בשבילם וגם לברוח מהם באותו יום.","who":null},{"text":"מותר לא להתאבל באותה דרך ובאותו קצב. הכול לגיטימי.","who":null}],"breath":[{"text":"עוצרים. שלוש נשימות יחד. אפשר להמשיך, ואפשר לסגור את הקופסה להיום.","who":null},{"text":"כל אחד אומר מילה אחת: איך אני מרגישה עכשיו.","who":"לה"},{"text":"כל אחד אומר מילה אחת: איך אני מרגיש עכשיו.","who":"לו"}]};
+const $ = id => document.getElementById(id);
+const KEY = 'hachor-shebalev-v1';
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function setWho(el, who) { el.hidden = !who; el.textContent = who || ''; }
+
+// הכנת רשימת הקלפים
+const ALL = [];
+DATA.topics.forEach((t, ti) => t.cards.forEach((c, ci) => ALL.push({ id: ti + '-' + ci, ti, ...c })));
+
+let state = null; // { mode: 'all' | מספר נושא, order: [ids], pos }
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } };
+const clear = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
+
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
+
+// מסך פתיחה
+$('howLines').innerHTML = DATA.opening.map(l => `<div>${l}</div>`).join('');
+$('topicList').innerHTML = DATA.topics.map((t, i) =>
+  `<button class="topic-btn" data-t="${i}" style="--c:${t.color}"><span class="dot"></span><span class="name">${t.name}</span><span class="count">${t.cards.length} קלפים</span></button>`).join('');
+$('topicList').addEventListener('click', e => { const b = e.target.closest('.topic-btn'); if (b) start(+b.dataset.t); });
+$('mixBtn').onclick = () => start('all');
+$('resumeBtn').onclick = () => { state = load(); show('play'); render(true); };
+
+function refreshHome() {
+  const s = load();
+  const ok = s && Array.isArray(s.order) && s.pos < s.order.length && s.order.every(id => ALL.some(c => c.id === id));
+  $('resumeBtn').hidden = !ok;
+  if (ok) {
+    const where = s.mode === 'all' ? 'כל הקלפים' : DATA.topics[s.mode].name;
+    $('resumeBtn').textContent = `להמשיך מאיפה שעצרתם · ${where} (${s.pos + 1} מתוך ${s.order.length})`;
+    $('mixBtn').className = 'btn ghost mix';
+  } else $('mixBtn').className = 'btn primary mix';
+}
+
+function start(mode) {
+  const pool = mode === 'all' ? ALL : ALL.filter(c => c.ti === mode);
+  state = { mode, order: shuffle(pool.map(c => c.id)), pos: 0 };
+  save(); show('play'); render(true);
+}
+
+// מסך משחק
+const card = $('card');
+function render(animate) {
+  const c = ALL.find(x => x.id === state.order[state.pos]);
+  const t = DATA.topics[c.ti];
+  card.classList.remove('flipped');
+  card.style.setProperty('--c', t.color);
+  card.style.setProperty('--ink', t.ink || t.color);
+  card.style.setProperty('--on', t.ink ? '#3d423f' : '#ffffff');
+  $('backTopic').textContent = t.name;
+  $('frontTopic').textContent = t.name;
+  $('taskTag').hidden = !c.task;
+  setWho($('whoTag'), c.who);
+  $('cardText').textContent = c.text;
+  const len = c.text.length;
+  card.style.setProperty('--fs', (len > 160 ? 17 : len > 110 ? 19 : len > 70 ? 21 : 24) + 'px');
+  $('progress').textContent = `${state.mode === 'all' ? 'כל הקלפים' : t.name} · ${state.pos + 1} מתוך ${state.order.length}`;
+  $('track').style.width = ((state.pos + 1) / state.order.length * 100) + '%';
+  $('hint').textContent = 'הקישו על הקלף כדי לגלות את השאלה';
+  if (animate) { card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter'); }
+}
+function flip() { card.classList.add('flipped'); $('hint').textContent = 'אפשר גם להחליק את הקלף הצידה'; }
+function next() {
+  if (state.pos + 1 >= state.order.length) {
+    $('endTitle').textContent = state.mode === 'all' ? 'סיימתם את החפיסה' : 'סיימתם את הנושא';
+    clear(); show('end'); return;
+  }
+  state.pos++; save(); render(true);
+}
+card.addEventListener('click', () => { if (!card.classList.contains('flipped')) flip(); });
+$('nextBtn').onclick = () => { if (!card.classList.contains('flipped')) { flip(); return; } next(); };
+$('homeBtn').onclick = () => { refreshHome(); show('home'); };
+
+// החלקה לקלף הבא
+let sx = null, sy = null;
+card.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+card.addEventListener('touchend', e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  sx = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) && card.classList.contains('flipped')) next();
+});
+
+// דילוג
+$('skipBtn').onclick = () => { const c = pick(DATA.skip); setWho($('skipWho'), c.who); $('skipText').textContent = c.text; $('skipSheet').classList.add('on'); };
+$('skipGo').onclick = () => { $('skipSheet').classList.remove('on'); next(); };
+$('skipSheet').addEventListener('click', e => { if (e.target.id === 'skipSheet') $('skipSheet').classList.remove('on'); });
+
+// נשימה
+$('breathBtn').onclick = () => { const c = pick(DATA.breath); setWho($('breathWho'), c.who); $('breathText').textContent = c.text; $('breathSheet').classList.add('on'); };
+$('backToGame').onclick = () => $('breathSheet').classList.remove('on');
+$('stopToday').onclick = () => { $('breathSheet').classList.remove('on'); refreshHome(); show('home'); };
+
+// סיום
+$('againBtn').onclick = () => start(state.mode);
+$('endHomeBtn').onclick = () => { refreshHome(); show('home'); };
+
+refreshHome();
+</script>
+</body>
+</html>
